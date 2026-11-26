@@ -1,5 +1,6 @@
-/* Token Radar, radar-2 theme. A dark green mark on a pale canvas, one accent, hairlines and two
-   type families are the whole style; everything else is spacing and a type step. */
+/* Token Radar theme, radar-2. A dark green mark on a pale canvas, one accent,
+   hairlines and two type families are the whole style; everything else is
+   spacing and a type step. */
 :root {
   --canvas: #eef3f0;
   --surface: #ffffff;

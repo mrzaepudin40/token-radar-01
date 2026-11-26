@@ -1,8 +1,10 @@
-// Token Radar, radar-2 dashboard. It reads window.RADAR (written beside dashboard/ by main.ts) and
-// renders the ranked board, a filterable table, a per-protocol detail view with the model's own inputs
-// and the protocol's farm plan, plus the comparables table the model is calibrated on. No network:
-// every byte it shows is in data.js. The page recomputes each row from the snapshot figures, so the
-// page's code and the board's data are visibly the same arithmetic.
+// Token Radar dashboard (radar-2). It reads window.RADAR, written beside
+// dashboard/ by main.ts, and renders the ranked board, a filterable table, a
+// per-protocol detail view with the model's own inputs and the protocol's farm
+// plan, plus the comparables table the model is calibrated on. No network:
+// every byte it shows is in data.js. The page recomputes each row from the
+// snapshot figures, so the page's code and the board's data are visibly the
+// same arithmetic.
 (function () {
   'use strict';
 
@@ -32,7 +34,8 @@
     if (row.category && DATA.comps && Object.prototype.hasOwnProperty.call(DATA.comps, row.category)) return DATA.comps[row.category];
     return DATA.global_comp;
   }
-  // The model in one function: TVL x category comparables multiple x growth x maturity x breadth.
+  // The model in one function: TVL x category comparables multiple x growth
+  // x maturity x breadth.
   function impliedOf(row, model) {
     var growth = Math.min(model.growth_cap, Math.max(model.growth_floor, row.change_7d === null || row.change_7d === undefined ? 0 : row.change_7d));
     var growthMult = 1 + (growth / 100) * model.growth_weight;
@@ -42,6 +45,8 @@
     return Math.max(1, Math.round(row.tvl_usd * compOf(row) * growthMult * maturity * breadth));
   }
 
+  // Build one element: attrs are class / text / html / on* handlers / plain
+  // attributes, and the remaining arguments are its children.
   function el(tag, attrs) {
     var node = document.createElement(tag);
     if (attrs) {
@@ -63,8 +68,9 @@
     return node;
   }
 
-  // The farm plan is the same derivation main.ts writes to board.json: category, chains, TVL and age
-  // decide the action, the capital, the hold and every cost and time. No name is special-cased.
+  // The farm plan is the same derivation main.ts writes to board.json: category,
+  // chains, TVL and age decide the action, the capital, the hold and every cost
+  // and time. No name is special-cased.
   function chainOf(p) { return p.chains && p.chains.length > 0 ? p.chains[0] : 'its main chain'; }
   function capitalFor(p) {
     if (p.tvl_usd >= 5e9) return 250;
@@ -144,6 +150,7 @@
     else window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
+  // The rows the current filters leave, in board order.
   function rows() {
     var q = state.q.trim().toLowerCase();
     return DATA.rows.filter(function (r) {
@@ -248,6 +255,7 @@
     );
   }
 
+  // A sortable column header: clicking toggles direction on the same key.
   function sortHeader(key, label) {
     return el('th', { scope: 'col' },
       el('button', { type: 'button', onclick: function () { if (state.sort === key) state.dir = -state.dir; else { state.sort = key; state.dir = -1; } render(); } },
